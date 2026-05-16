@@ -1,0 +1,480 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sabor da Casa</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial,sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:linear-gradient(to bottom,#fff8f0,#ffe7d6);
+      color:#333;
+    }
+
+    /* HEADER */
+
+    header{
+      background:linear-gradient(90deg,#ff6b35,#ff914d);
+      color:white;
+      padding:20px;
+      text-align:center;
+      position:sticky;
+      top:0;
+      z-index:1000;
+      box-shadow:0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    header h1{
+      font-size:42px;
+      animation:fadeDown 1s ease;
+    }
+
+    nav{
+      margin-top:15px;
+    }
+
+    nav a{
+      color:white;
+      text-decoration:none;
+      margin:0 10px;
+      font-weight:bold;
+      padding:10px 18px;
+      border-radius:30px;
+      transition:0.3s;
+    }
+
+    nav a:hover{
+      background:white;
+      color:#ff6b35;
+      transform:scale(1.05);
+    }
+
+    /* HERO */
+
+    .hero{
+      height:450px;
+      background:
+      linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.4)),
+      url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1200') center/cover;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      text-align:center;
+      color:white;
+      padding:20px;
+    }
+
+    .hero h2{
+      font-size:60px;
+      margin-bottom:15px;
+      animation:fadeUp 1s ease;
+    }
+
+    .hero p{
+      font-size:22px;
+      margin-bottom:25px;
+      animation:fadeUp 1.2s ease;
+    }
+
+    /* BOTÕES */
+
+    .btn{
+      padding:15px 30px;
+      border:none;
+      border-radius:40px;
+      background:linear-gradient(90deg,#ff6b35,#ff914d);
+      color:white;
+      font-size:17px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.4s;
+      box-shadow:0 5px 15px rgba(0,0,0,0.3);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .btn:hover{
+      transform:translateY(-5px) scale(1.05);
+      box-shadow:0 8px 20px rgba(0,0,0,0.4);
+    }
+
+    .btn::after{
+      content:"";
+      position:absolute;
+      width:100%;
+      height:100%;
+      top:0;
+      left:-100%;
+      background:rgba(255,255,255,0.3);
+      transition:0.5s;
+    }
+
+    .btn:hover::after{
+      left:100%;
+    }
+
+    /* CONTAINER */
+
+    .container{
+      padding:70px 20px;
+      text-align:center;
+    }
+
+    .container h2{
+      font-size:42px;
+      color:#ff6b35;
+      margin-bottom:15px;
+    }
+
+    .container p{
+      margin-bottom:40px;
+      color:#666;
+      font-size:18px;
+    }
+
+    /* CARDS */
+
+    .cards{
+      display:flex;
+      justify-content:center;
+      gap:25px;
+      flex-wrap:wrap;
+    }
+
+    .card{
+      background:white;
+      width:290px;
+      border-radius:22px;
+      overflow:hidden;
+      box-shadow:0 5px 15px rgba(0,0,0,0.12);
+      transition:0.4s;
+      position:relative;
+    }
+
+    .card:hover{
+      transform:translateY(-12px) scale(1.03);
+      box-shadow:0 12px 25px rgba(0,0,0,0.2);
+    }
+
+    .card img{
+      width:100%;
+      height:210px;
+      object-fit:cover;
+    }
+
+    .card-content{
+      padding:22px;
+    }
+
+    .card h3{
+      color:#ff6b35;
+      margin-bottom:10px;
+      font-size:24px;
+    }
+
+    .card p{
+      font-size:15px;
+      margin-bottom:15px;
+      color:#555;
+    }
+
+    .price{
+      font-size:24px;
+      font-weight:bold;
+      margin-bottom:18px;
+    }
+
+    .card button{
+      padding:12px 22px;
+      border:none;
+      border-radius:30px;
+      background:linear-gradient(90deg,#ff6b35,#ff914d);
+      color:white;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.4s;
+    }
+
+    .card button:hover{
+      transform:scale(1.08);
+      box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    /* PROMOÇÕES */
+
+    .promo{
+      background:linear-gradient(90deg,#ff6b35,#ff914d);
+      color:white;
+      padding:70px 20px;
+      text-align:center;
+    }
+
+    .promo h2{
+      font-size:45px;
+      margin-bottom:40px;
+    }
+
+    .promo-box{
+      display:flex;
+      justify-content:center;
+      gap:25px;
+      flex-wrap:wrap;
+    }
+
+    .offer{
+      background:white;
+      color:#333;
+      width:280px;
+      padding:30px;
+      border-radius:20px;
+      transition:0.4s;
+      box-shadow:0 6px 15px rgba(0,0,0,0.2);
+    }
+
+    .offer:hover{
+      transform:translateY(-10px) scale(1.03);
+    }
+
+    .offer h3{
+      color:#ff6b35;
+      margin-bottom:15px;
+    }
+
+    .offer span{
+      display:block;
+      font-size:30px;
+      font-weight:bold;
+      margin:20px 0;
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:#222;
+      color:white;
+      text-align:center;
+      padding:30px;
+    }
+
+    /* ANIMAÇÕES */
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @keyframes fadeDown{
+      from{
+        opacity:0;
+        transform:translateY(-40px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    /* RESPONSIVO */
+
+    @media(max-width:768px){
+
+      .hero h2{
+        font-size:40px;
+      }
+
+      .hero p{
+        font-size:18px;
+      }
+
+      nav a{
+        display:inline-block;
+        margin-top:10px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <header>
+
+    <h1>🍔 Mr.Talibã</h1>
+
+    <nav>
+      <a href="#">Início</a>
+      <a href="#">Cardápio</a>
+      <a href="#">Promoções</a>
+      <a href="#">Contato</a>
+    </nav>
+
+  </header>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <h2>As Melhores Comidas da Cidade</h2>
+
+    <p>Sabor incrível, ingredientes frescos e entrega rápida 🚀</p>
+
+    <button class="btn">Ver Cardápio</button>
+
+  </section>
+
+  <!-- CARDÁPIO -->
+
+  <section class="container">
+
+    <h2>Nosso Cardápio 😋</h2>
+
+    <p>Escolha sua comida favorita</p>
+
+    <div class="cards">
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=1000">
+        <div class="card-content">
+          <h3>Hambúrguer Artesanal</h3>
+          <p>Pão brioche, cheddar e molho especial.</p>
+          <div class="price">R$ 28,90</div>
+          <button>Comprar</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?q=80&w=1000">
+        <div class="card-content">
+          <h3>Carne+batata</h3>
+          <p>super delicioso.</p>
+          <div class="price">R$ 49,90</div>
+          <button>Comprar</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=1000">
+        <div class="card-content">
+          <h3>Salada Fresh</h3>
+          <p>Vegetais naturais e molho especial.</p>
+          <div class="price">R$ 19,90</div>
+          <button>Comprar</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=1000">
+        <div class="card-content">
+          <h3>X-Bacon</h3>
+          <p>Bacon crocante e hambúrguer duplo.</p>
+          <div class="price">R$ 32,90</div>
+          <button>Comprar</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1000">
+        <div class="card-content">
+          <h3>Pizza Calabresa</h3>
+          <p>Queijo derretido e calabresa especial.</p>
+          <div class="price">R$ 44,90</div>
+          <button>Comprar</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=1000">
+        <div class="card-content">
+          <h3>Pizza 4 Queijos</h3>
+          <p>Os melhores queijos da casa.</p>
+          <div class="price">R$ 52,90</div>
+          <button>Comprar</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1525755662778-989d0524087e?q=80&w=1000">
+        <div class="card-content">
+          <h3>salada suprema</h3>
+          <p>Salada a cheddar vegetal e bacon crocante.</p>
+          <div class="price">R$ 24,90</div>
+          <button>Comprar</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1559847844-5315695dadae?q=80&w=1000">
+        <div class="card-content">
+          <h3>almoço</h3>
+          <p>Preferencia do cliente</p>
+          <div class="price">R$ 18,90</div>
+          <button>Comprar</button>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PROMOÇÕES -->
+
+  <section class="promo">
+
+    <h2>🔥 Promoções</h2>
+
+    <div class="promo-box">
+
+      <div class="offer">
+        <h3>Combo Burger</h3>
+        <p>Hambúrguer + Batata + Refri</p>
+        <span>R$ 39,90</span>
+        <button class="btn">Pedir Agora</button>
+      </div>
+
+      <div class="offer">
+        <h3>Combo Família</h3>
+        <p>2 Pizzas + Refrigerante 2L</p>
+        <span>R$ 89,90</span>
+        <button class="btn">Aproveitar</button>
+      </div>
+
+      <div class="offer">
+        <h3>Sexta da Pizza 🍕</h3>
+        <p>30% OFF em pizzas selecionadas</p>
+        <span>Só Hoje</span>
+        <button class="btn">Comprar</button>
+      </div>
+
+    </div>
+
+  </section>
+
+  <footer>
+
+    <p>© 2026 Sabor da Casa • Feito com ❤️</p>
+
+  </footer>
+
+</body>
+</html>
+```
